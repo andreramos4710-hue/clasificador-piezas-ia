@@ -357,8 +357,6 @@ En la gráfica se observan dos posibles puntos atípicos: uno correspondiente al
 ### Antes de clase 
 #### Bloque 1 
 
-
-
 1. Tabla cruzada de resultados
 
 | Color real | Grupo 0 | Grupo 1 | Grupo 2 | Grupo 3 |
@@ -367,19 +365,49 @@ En la gráfica se observan dos posibles puntos atípicos: uno correspondiente al
 | Negro      | 0       | 30      | 1       | 0       |
 | Rojo       | 19      | 0       | 0       | 11      |
 
-1. ¿K-Means encontró tus clases o no
+2. ¿K-Means encontró tus clases o no
 Al aumentar el número de clústeres de tres a cuatro, obtuve una separación más detallada de los datos. Las piezas negras quedaron prácticamente separadas en su propio grupo, mientras que las piezas blancas se concentraron principalmente en el grupo 3 y las rojas se distribuyeron entre los grupos 0 y 3. Esto demuestra que existen similitudes entre algunas señales de los colores rojo y blanco, por lo que K-Means no logró separarlos completamente.
 
-1. Si no encontró las clases, ¿qué crees que separó en su lugar?
+3. Si no encontró las clases, ¿qué crees que separó en su lugar?
 El algoritmo agrupó las muestras según las similitudes de sus características estadísticas y espectrales. Al utilizar cuatro clústeres, dividió las muestras que anteriormente estaban juntas en grupos más específicos. También identificó una ventana negra aislada, correspondiente a la ventana 0, que presenta características diferentes al resto. Esto demuestra que el número de clústeres influye en la organización de los datos y que las agrupaciones naturales no siempre coinciden exactamente con los colores originales.
 
+### Bloque 2: Agrupamiento con DBSCAN
+
+1. Tabla de comparación de eps
+Se probaron diferentes valores de `eps` para observar cómo cambia el agrupamiento y la cantidad de muestras identificadas como ruido.
+
+| eps | Grupos encontrados | Puntos de ruido |
+| 0.5 | 2                  | 76              |
+| 0.8 | 3                  | 56              |
+| 1.0 | 4                  | 26              |
+| 1.2 | 3                  | 6               |
+| 1.5 | 1                  | 3               |
+
+Se eligió provisionalmente `eps=1.2`, debido a que permitió obtener tres agrupamientos y una cantidad reducida de puntos considerados ruido, facilitando la visualización y el análisis de los datos.
+
+2. ¿Cuántos grupos encontró DBSCAN sin indicarle el número de clases? ¿Coincide con las tres clases?
+Con el valor `eps=1.2`, DBSCAN encontró automáticamente 3 grupos, sin necesidad de indicarle previamente la cantidad de agrupamientos. El resultado coincide numéricamente con las tres clases de piezas utilizadas en el proyecto (negro, rojo y blanco). Sin embargo, esto no significa que cada grupo corresponda exactamente a un color, ya que DBSCAN realiza agrupamientos basándose en la densidad de las características.
+
+3. ¿Cuántas piezas raras quedaron marcadas como ruido?
+Se realizó una prueba preliminar apartando 30 muestras de la clase blanca, las cuales se guardaron en el archivo `datos/anomalias.csv`. Estas muestras se utilizaron para evaluar el comportamiento de DBSCAN ante datos separados del conjunto principal.
+
+El resultado final de esta evaluación se registrará una vez que se compruebe cuántas de las 30 muestras fueron identificadas como ruido (`-1`) por el algoritmo.
+
+### Avance del proyecto
+
+Durante esta semana se trabajó con los algoritmos K-Means y DBSCAN para analizar la distribución de las características obtenidas del sensor TCR5000. Se realizaron agrupamientos y comparaciones para observar cómo se distribuyen las muestras de las tres clases de piezas: negro, rojo y blanco.
+
+1. ¿La estructura natural de los datos coincide con mis etiquetas?
+Con DBSCAN, utilizando `eps=1.2`, se encontraron 3 agrupamientos, lo cual coincide numéricamente con las tres clases utilizadas en el proyecto. Sin embargo, al analizar los agrupamientos se observa que la coincidencia en cantidad no garantiza que los grupos representen exactamente los colores originales, ya que los algoritmos agrupan de acuerdo con las características y la distribución de los datos.
+
+2. ¿Qué eps elegí y cómo lo elegí?
+Se seleccionó provisionalmente `eps=1.2`, después de probar los valores 0.5, 0.8, 1.0, 1.2 y 1.5. Se comparó la cantidad de grupos y puntos identificados como ruido en cada prueba. Con `eps=1.2` se obtuvieron 3 grupos y 6 puntos de ruido, por lo que se consideró un valor adecuado para continuar explorando la estructura de los datos.
+
+3. ¿Cuál fue mi tasa de detección de piezas raras con DBSCAN?
+Se apartaron 30 muestras de la clase blanca para realizar una evaluación preliminar. De ellas, 3 fueron identificadas como ruido por DBSCAN, lo que representa una tasa de detección del 10%. Las otras 27 muestras fueron asignadas a un agrupamiento. Este resultado se utilizará como línea base para comparar futuras pruebas con piezas que no formen parte de las clases conocidas.
+
+4. ¿Qué me enseñó el agrupamiento sobre mi problema que las etiquetas no me habían dicho?
+El agrupamiento permitió observar que las muestras no necesariamente se distribuyen de manera perfectamente separada de acuerdo con sus etiquetas. Aunque se utilizan tres colores como clases, los algoritmos analizan la similitud y densidad de las características, lo que permite descubrir agrupaciones, separaciones y puntos aislados que no se observan únicamente al conocer las etiquetas. También se comprendió que una muestra puede pertenecer a una clase conocida y aun así presentar características diferentes al resto, o que una muestra apartada puede continuar formando parte de un grupo denso. Esto permite comenzar a analizar la variabilidad de los datos y la posibilidad de detectar piezas atípicas.
 
 
-
-
-| Color real | Grupo 0 | Grupo 1 | Grupo 2 | Grupo 3 |
-
-| Blanco     | 2       | 0       | 0       | 28      |
-| Negro      | 0       | 30      | 1       | 0       |
-| Rojo       | 19      | 0       | 0       | 11      |
 
