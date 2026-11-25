@@ -409,5 +409,18 @@ Se apartaron 30 muestras de la clase blanca para realizar una evaluación prelim
 4. ¿Qué me enseñó el agrupamiento sobre mi problema que las etiquetas no me habían dicho?
 El agrupamiento permitió observar que las muestras no necesariamente se distribuyen de manera perfectamente separada de acuerdo con sus etiquetas. Aunque se utilizan tres colores como clases, los algoritmos analizan la similitud y densidad de las características, lo que permite descubrir agrupaciones, separaciones y puntos aislados que no se observan únicamente al conocer las etiquetas. También se comprendió que una muestra puede pertenecer a una clase conocida y aun así presentar características diferentes al resto, o que una muestra apartada puede continuar formando parte de un grupo denso. Esto permite comenzar a analizar la variabilidad de los datos y la posibilidad de detectar piezas atípicas.
 
+### Semana 12 Autoencoders para detección de anomalías
+### Antes de clase 
+#### Bloque 1
+
+1. ¿Por qué obligar a la red a pasar por un cuello de botella es lo que hace que el truco funcione?
+Porque el cuello de botella obliga a la red neuronal a comprimir la información de entrada en una representación más pequeña. Al tener menos neuronas en esa parte, no puede conservar directamente todos los datos, por lo que debe aprender cuáles son las características más importantes para poder reconstruir la información original. De esta manera, aprende los patrones de los datos en lugar de simplemente copiarlos.
+
+2. ¿Por qué el autoencoder se entrena solo con piezas normales? ¿Qué pasaría si también se incluyeran las anómalas?
+Se entrena solamente con piezas normales para que la red aprenda cómo se comportan las características de las piezas conocidas: negro, rojo y blanco. Así, cuando recibe una pieza diferente, puede tener dificultades para reconstruirla y generar un error de reconstrucción elevado.
+Si también se incluyeran piezas anómalas durante el entrenamiento, la red podría aprender a reconstruirlas correctamente, haciendo más difícil distinguirlas de las piezas normales.
+
+3. Da un ejemplo concreto, de tu propio dominio, de una anomalía que tu clasificador de la semana 7 no podría manejar.
+Un ejemplo sería una pieza de color negro. Nuestro clasificador está entrenado para reconocer piezas negras, rojas y blancas, por lo que podría confundir la pieza negra y asignarla a alguna de las clases conocidas. En cambio, un autoencoder entrenado con las características de las piezas normales podría generar un error de reconstrucción elevado al recibir una pieza con características diferentes, permitiendo identificarla como una posible anomalía.
 
 
