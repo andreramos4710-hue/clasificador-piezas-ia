@@ -426,8 +426,8 @@ Un ejemplo sería una pieza de color negro. Nuestro clasificador está entrenado
 ### Bloque 2: Autoencoder y selección del umbral
 
 1. ¿Cuál es mi umbral y por qué elegí ese percentil en función de mi proceso?
-Se seleccionó el percentil 95, obteniendo un umbral de error de reconstrucción de 1.216329.
-Se eligió este percentil porque permite mantener un equilibrio entre la detección de piezas atípicas y la cantidad de falsas alarmas. En mi sistema de clasificación de piezas por color mediante el sensor TCR5000, es importante detectar piezas diferentes sin rechazar innecesariamente las piezas normales ni generar interrupciones constantes en el proceso de clasificación.
+Se seleccionó el percentil 95, obteniendo un umbral de error de reconstrucción de 1.216329. Se eligió este percentil porque permite mantener un equilibrio entre la detección de piezas atípicas y la cantidad de falsas alarmas. En mi sistema de clasificación de piezas por color mediante el sensor TCR5000, es importante detectar piezas diferentes sin rechazar innecesariamente las piezas normales ni generar interrupciones constantes en el proceso de clasificación.
+
 | Percentil | Umbral   | Tasa de detección | Falsas alarmas |
 | 90        | 1.156436 |            73.33% |         10.53% |
 | 95        | 1.216329 |            53.33% |          5.26% |
@@ -435,9 +435,11 @@ Se eligió este percentil porque permite mantener un equilibrio entre la detecci
 
 2. ¿Cuántas piezas raras detectó el autoencoder en comparación con DBSCAN de la semana pasada?
 Se evaluaron las 30 muestras blancas apartadas durante la Semana 11, obteniendo los siguientes resultados:
+
 | Algoritmo  | Muestras evaluadas | Detectadas | No detectadas | Tasa de detección |
 | DBSCAN     | 30                 | 3          | 27            |               10% |
 | Autoencoder| 30                 | 16         | 14            |            53.33% |
+
 El autoencoder logró detectar 13 muestras adicionales respecto a DBSCAN, obteniendo una mejora de 43.33 puntos porcentuales en esta evaluación.
 Cabe mencionar que las muestras blancas se utilizaron como anomalías simuladas, por lo que todavía es necesario comprobar el funcionamiento con piezas realmente desconocidas.
 
@@ -448,6 +450,85 @@ De las 19 muestras normales utilizadas para la validación, solamente una super�
 - Falsas alarmas: 1.
 - Porcentaje de falsas alarmas: 5.26%.
 
+### Avance del proyecto
+
+Durante la Semana 12 se implementó y mejoró un detector de anomalías mediante un autoencoder para el sistema clasificador de piezas por color utilizando el sensor TCR5000.
+
+#### Entrenamiento del autoencoder
+
+Se utilizaron 91 ventanas correspondientes a las tres clases normales del proyecto: negro, rojo y blanco. Los datos se distribuyeron de la siguiente manera:
+
+- Entrenamiento: 63 ventanas.
+- Calibración del umbral: 14 ventanas.
+- Evaluación: 14 ventanas.
+- Características por ventana: 13.
+- Arquitectura del autoencoder: (4, 2, 4).
+- Cuello de botella: 2 neuronas.
+- Percentil seleccionado: 95.
+- Umbral de detección: 0.6828.
+
+El modelo entrenado se guardó en el archivo `detector.pkl`, incluyendo el autoencoder, el escalador, el umbral de detección y las columnas utilizadas durante el entrenamiento.
+
+#### Generación de anomalías
+
+Se desarrolló el programa `generar_anomalias.py`, encargado de generar 15 ventanas de anomalías sintéticas mediante modificaciones matemáticas de las características originales.
+
+Se consideraron tres escenarios hipotéticos:
+
+- 5 ventanas de objetos ajenos.
+- 5 ventanas de piezas dañadas.
+- 5 ventanas de piezas en posición incorrecta.
+
+Las ventanas se almacenaron en `datos/anomalias.csv`.
+Debido a que no se contó con el Arduino conectado durante esta evaluación, las anomalías fueron generadas mediante simulación y no corresponden a nuevas capturas físicas del sensor.
+
+#### Tabla de resultados
+
+| Evaluación | Detectadas | Total | Tasa |
+| Anomalías sintéticas | 4 | 15 | 26.67% |
+| Falsas alarmas sobre normales | 2 | 14 | 14.29% |
+
+#### Resultados por tipo de anomalía
+
+| Tipo de anomalía simulada | Detectadas | Total | Tasa |
+| Objeto ajeno | 0 | 5 | 0% |
+| Pieza dañada | 3 | 5 | 60% |
+| Posición incorrecta | 1 | 5 | 20% |
+
+#### Interpretación de los resultados
+
+El autoencoder presentó un mejor desempeño en la detección de las perturbaciones asociadas a piezas dañadas, alcanzando una tasa de detección del 60%.
+Las perturbaciones asociadas a posiciones incorrectas presentaron una tasa de detección del 20%, mientras que las asociadas a objetos ajenos no fueron detectadas.
+Esto se debe a que algunas características de las anomalías sintéticas pueden presentar errores de reconstrucción similares a los de las piezas normales, permaneciendo por debajo del umbral establecido.
+También se identificaron dos falsas alarmas, lo que demuestra que algunas piezas normales pueden presentar variaciones que el autoencoder no logra reconstruir correctamente.
+Los resultados permiten identificar las limitaciones actuales del modelo y la necesidad de ampliar el conjunto de datos y realizar pruebas físicas para mejorar y validar su desempeño.
+
+#### Acción ante la detección de una anomalía
+
+Para la siguiente semana se propone incorporar un nuevo carácter de comunicación entre Python y Arduino.
+Cuando el error de reconstrucción supere el umbral establecido, Python enviará el carácter `X`, indicando que se ha detectado una anomalía.
+El sistema evitará ejecutar la clasificación convencional mediante KNN y Arduino colocará el servomotor en su posición de reposo. Además, se mostrará un mensaje de advertencia indicando la detección de una pieza anómala.
+Esta acción deberá implementarse en los programas `control.py` y `control.ino`. El rechazo físico de la pieza requerirá una validación adicional del mecanismo.
+
+#### Evidencia gráfica
+
+![Detección de anomalías mediante autoencoder](figuras/anomalias.png)
+
+#### Archivos generados
+
+- `codigo/generar_anomalias.py`
+- `codigo/autoencoder.py`
+- `datos/anomalias.csv`
+- `detector.pkl`
+- `figuras/anomalias.png`
+- `figuras/resultados_por_tipo.csv`
+- `figuras/resultados_autoencoder.csv`
+- `figuras/errores_normales.csv`
+- `figuras/tabla_resultados.csv`
+
+#### Conclusión
+La implementación del autoencoder permitió incorporar un método de detección de anomalías basado en aprendizaje no supervisado. Aunque los resultados obtenidos muestran limitaciones en la tasa de detección, fue posible establecer un umbral, identificar falsas alarmas y analizar el comportamiento del modelo ante diferentes perturbaciones.
+Como trabajo pendiente se deberán realizar pruebas con objetos ajenos reales, piezas físicamente dañadas y piezas colocadas incorrectamente, utilizando el sensor TCR5000.
 
 
 

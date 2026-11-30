@@ -1,0 +1,4 @@
+etiqueta,detectadas,total,tasa
+objeto_ajeno,0,5,0.0
+pieza_danada,3,5,60.0
+posicion_incorrecta,1,5,20.0
