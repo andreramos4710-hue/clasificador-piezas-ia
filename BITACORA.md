@@ -423,4 +423,31 @@ Si también se incluyeran piezas anómalas durante el entrenamiento, la red podr
 3. Da un ejemplo concreto, de tu propio dominio, de una anomalía que tu clasificador de la semana 7 no podría manejar.
 Un ejemplo sería una pieza de color negro. Nuestro clasificador está entrenado para reconocer piezas negras, rojas y blancas, por lo que podría confundir la pieza negra y asignarla a alguna de las clases conocidas. En cambio, un autoencoder entrenado con las características de las piezas normales podría generar un error de reconstrucción elevado al recibir una pieza con características diferentes, permitiendo identificarla como una posible anomalía.
 
+### Bloque 2: Autoencoder y selección del umbral
+
+1. ¿Cuál es mi umbral y por qué elegí ese percentil en función de mi proceso?
+Se seleccionó el percentil 95, obteniendo un umbral de error de reconstrucción de 1.216329.
+Se eligió este percentil porque permite mantener un equilibrio entre la detección de piezas atípicas y la cantidad de falsas alarmas. En mi sistema de clasificación de piezas por color mediante el sensor TCR5000, es importante detectar piezas diferentes sin rechazar innecesariamente las piezas normales ni generar interrupciones constantes en el proceso de clasificación.
+| Percentil | Umbral   | Tasa de detección | Falsas alarmas |
+| 90        | 1.156436 |            73.33% |         10.53% |
+| 95        | 1.216329 |            53.33% |          5.26% |
+| 99        | 1.479474 |            26.67% |          5.26% |
+
+2. ¿Cuántas piezas raras detectó el autoencoder en comparación con DBSCAN de la semana pasada?
+Se evaluaron las 30 muestras blancas apartadas durante la Semana 11, obteniendo los siguientes resultados:
+| Algoritmo  | Muestras evaluadas | Detectadas | No detectadas | Tasa de detección |
+| DBSCAN     | 30                 | 3          | 27            |               10% |
+| Autoencoder| 30                 | 16         | 14            |            53.33% |
+El autoencoder logró detectar 13 muestras adicionales respecto a DBSCAN, obteniendo una mejora de 43.33 puntos porcentuales en esta evaluación.
+Cabe mencionar que las muestras blancas se utilizaron como anomalías simuladas, por lo que todavía es necesario comprobar el funcionamiento con piezas realmente desconocidas.
+
+3. ¿Cuántas falsas alarmas produce sobre piezas normales?
+De las 19 muestras normales utilizadas para la validación, solamente una superó el umbral de reconstrucción y fue identificada incorrectamente como anomalía.
+- Muestras normales evaluadas: 19.
+- Muestras correctamente reconocidas como normales: 18.
+- Falsas alarmas: 1.
+- Porcentaje de falsas alarmas: 5.26%.
+
+
+
 
