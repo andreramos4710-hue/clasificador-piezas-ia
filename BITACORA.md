@@ -569,3 +569,19 @@ Sin embargo, el clasificador podría generar las siguientes probabilidades:
 - Rojo: 50 %.
 - Blanco: 5 %.
 Debido a que la confianza máxima sería del 50 %, inferior al umbral de rechazo del 60 %, el sistema rechazaría la pieza para evitar una clasificación incorrecta.
+
+#### Bloque 2: control.py con anomalías
+
+Se integró el detector de anomalías mediante un autoencoder en el código principal del clasificador de colores. El sistema primero verifica si la pieza es anómala utilizando un umbral de reconstrucción de 0.682791. Si la pieza supera este umbral, se genera una orden de rechazo. Si la pieza no es anómala, el modelo KNN clasifica su color y verifica que la confianza sea igual o superior al 60 %.
+
+##### Tabla de acciones
+
+| Clase   | Carácter | Actuador   | Efecto físico programado                                       |
+| Negro   | A        | Servomotor | Movimiento a 45° para separar piezas negras.                   |
+| Rojo    | B        | Servomotor | Posición de 90° para separar piezas rojas.                     |
+| Blanco  | C        | Servomotor | Movimiento a 135° para separar piezas blancas.                 |
+| Rechazo | D        | Servomotor | Movimiento a 180° para dirigir la pieza a la zona de descarte. |
+| Reposo  | 0        | Servomotor | Retorno a la posición de 90°.                                  |
+
+El rechazo se realiza cuando el error de reconstrucción supera el umbral del autoencoder o cuando la confianza del clasificador es inferior al 60 %. Se realizaron pruebas sin Arduino utilizando 106 ventanas, obteniendo una clasificación correcta de piezas normales del 87.91 %, una detección de anomalías del 26.67 % y una tasa de falsas alarmas del 8.79 %.
+

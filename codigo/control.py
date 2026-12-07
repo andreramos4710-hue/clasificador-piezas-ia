@@ -549,7 +549,6 @@ def registrar_anomalia(
 
 def main():
 
-    ultima_orden = None
 
     numero_ventana = 0
 
@@ -626,15 +625,35 @@ def main():
 
                 # 4. Enviar orden al Arduino
 
+                              # 4. Enviar orden al Arduino
+
                 orden = ORDENES[resultado]
 
-                if orden != ultima_orden:
+                arduino.write(orden)
+                arduino.flush()
 
-                    arduino.write(orden)
+                # Tiempo de actuacion
 
-                    arduino.flush()
+                if resultado == "Rechazo":
 
-                    ultima_orden = orden
+                    time.sleep(1.0)
+
+                else:
+
+                    time.sleep(0.5)
+
+                # Regresar a posicion de reposo
+
+                arduino.write(b"0")
+                arduino.flush()
+
+                # Esperar el regreso del servomotor
+
+                time.sleep(0.5)
+
+                # Limpiar muestras acumuladas
+
+                arduino.reset_input_buffer()
 
                 # 5. Contabilizar resultados
 
