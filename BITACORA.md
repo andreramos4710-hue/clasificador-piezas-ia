@@ -594,3 +594,19 @@ Se integró el detector de anomalías mediante un autoencoder en el código prin
 
 El rechazo se realiza cuando el error de reconstrucción supera el umbral del autoencoder o cuando la confianza del clasificador es inferior al 60 %. Se realizaron pruebas sin Arduino utilizando 106 ventanas, obteniendo una clasificación correcta de piezas normales del 87.91 %, una detección de anomalías del 26.67 % y una tasa de falsas alarmas del 8.79 %.
 
+### Avance del proyecto - semana 13 
+
+1. Tabla de medición del sistema
+Se realizaron pruebas del sistema completo utilizando 91 ventanas normales y 15 ventanas anómalas sintéticas. Se obtuvo una clasificación correcta del 87.91 %, una detección de anomalías del 26.67 % y una tasa de falsas alarmas del 8.79 %. Las mediciones se realizaron mediante archivos CSV, debido a que el Arduino no se encontraba conectado.
+
+2. ¿Qué anomalía se le escapó a tu sistema y por qué crees que se le escapó?
+Las anomalías que más se le escaparon al sistema fueron los objetos ajenos, ya que ninguno de los cinco fue detectado. También se escaparon cuatro piezas en posición incorrecta y dos piezas dañadas.
+Considero que esto ocurrió porque sus características eran similares a las de las piezas normales. Como observé en las gráficas de PCA de la semana 10, algunas anomalías se camuflan dentro de los grupos conocidos, provocando que el autoencoder pueda reconstruirlas con un error inferior al umbral establecido.
+
+3. ¿Cuántas falsas alarmas tuviste y qué las causaba?
+Obtuve ocho falsas alarmas de un total de 91 ventanas normales, lo que representa una tasa del 8.79 %. De estas, cinco correspondieron a piezas negras, una a una pieza roja y dos a piezas blancas.
+La causa directa fue que su error de reconstrucción superó el umbral de 0.682791. Esto podría deberse a variaciones en las características de las piezas normales o a limitaciones del entrenamiento del autoencoder. Sin embargo, todavía no se ha comprobado la causa física.
+
+4. ¿En qué se parece y en qué se diferencia lo que hace tu detector de anomalías de lo que hace tu clasificador?
+Ambos modelos utilizan las características obtenidas de la señal del sensor TCR5000 y necesitan un proceso de entrenamiento para reconocer patrones. La diferencia es que el clasificador KNN utiliza aprendizaje supervisado para identificar si una pieza es negra, roja o blanca, mientras que el autoencoder aprende el comportamiento de las piezas normales y detecta datos desconocidos mediante el error de reconstrucción.
+El clasificador responde a la pregunta de qué color es la pieza, mientras que el detector responde si la pieza presenta un comportamiento normal o anómalo. Al trabajar juntos, permiten construir un sistema capaz de clasificar y rechazar piezas.
