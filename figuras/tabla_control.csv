@@ -1,0 +1,5 @@
+Evaluacion,Detectadas,Total,Tasa
+Normales correctas,80,91,87.91208791208791
+Anomalias detectadas por autoencoder,4,15,26.666666666666668
+Anomalias rechazadas por el sistema,4,15,26.666666666666668
+Falsas alarmas,8,91,8.791208791208792

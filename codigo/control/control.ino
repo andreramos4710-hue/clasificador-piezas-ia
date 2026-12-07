@@ -1,33 +1,73 @@
 
-// PRACTICA 2 - SENSORES Y ACTUADORES
-// Control de dos motores DC de 12V
-// Mediante transistores 2N2222A
-// Sin puente H
+#include <Servo.h>
 
-int motor1 = 8;
-int motor2 = 9;
+// Semana 13 - Clasificador de colores
+// Sensor TCR5000 y rechazo de anomalias
+
+const int PIN_SENSOR = A0;
+const int PIN_SERVO = 9;
+
+const int POS_NEGRO = 45;
+const int POS_ROJO = 90;
+const int POS_BLANCO = 135;
+const int POS_RECHAZO = 180;
+const int POS_REPOSO = 90;
+
+Servo servo;
 
 void setup() {
-  pinMode(motor1, OUTPUT);
-  pinMode(motor2, OUTPUT);
 
-  digitalWrite(motor1, LOW);
-  digitalWrite(motor2, LOW);
+  Serial.begin(115200);
+
+  pinMode(PIN_SENSOR, INPUT);
+
+  servo.attach(PIN_SERVO);
+  servo.write(POS_REPOSO);
 }
 
 void loop() {
 
-  // Encender motor 1 y motor 2
-  digitalWrite(motor1, HIGH);
-  digitalWrite(motor2, HIGH);
+  // Leer sensor TCR5000
 
-  delay(3000);
+  int valor = analogRead(PIN_SENSOR);
 
-  // Apagar ambos motores
-  digitalWrite(motor1, LOW);
-  digitalWrite(motor2, LOW);
+  // Enviar lectura a Python
 
-  delay(2000);
+  Serial.println(valor);
+
+  // Recibir comandos desde control.py
+
+  while (Serial.available() > 0) {
+
+    char orden = Serial.read();
+
+    switch (orden) {
+
+      case 'A':
+        servo.write(POS_NEGRO);
+        break;
+
+      case 'B':
+        servo.write(POS_ROJO);
+        break;
+
+      case 'C':
+        servo.write(POS_BLANCO);
+        break;
+
+      case 'D':
+        servo.write(POS_RECHAZO);
+        break;
+
+      case '0':
+        servo.write(POS_REPOSO);
+        break;
+    }
+  }
+
+  // Intervalo de muestreo nominal de 100 Hz
+
+  delay(10);
 }
 
 

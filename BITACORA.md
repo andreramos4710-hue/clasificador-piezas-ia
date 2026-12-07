@@ -353,6 +353,8 @@ Al observar la gráfica de PCA, puedo identificar que mis tres clases presentan 
 3. ¿Viste algún punto atípico? ¿Cuál ventana era y qué encontraste al graficar su señal?
 En la gráfica se observan dos posibles puntos atípicos: uno correspondiente al color negro, bastante alejado hacia la derecha, y otro correspondiente al color blanco. 
 
+### Avance del proyecto
+
 ## Semana 11 Agrupamiento: K-Means y DBSCAN
 ### Antes de clase 
 #### Bloque 1 
@@ -452,11 +454,7 @@ De las 19 muestras normales utilizadas para la validación, solamente una super�
 
 ### Avance del proyecto
 
-Durante la Semana 12 se implementó y mejoró un detector de anomalías mediante un autoencoder para el sistema clasificador de piezas por color utilizando el sensor TCR5000.
-
-#### Entrenamiento del autoencoder
-
-Se utilizaron 91 ventanas correspondientes a las tres clases normales del proyecto: negro, rojo y blanco. Los datos se distribuyeron de la siguiente manera:
+Durante la Semana 12 se implementó y mejoró un detector de anomalías mediante un autoencoder para el sistema clasificador de piezas por color utilizando el sensor TCR5000. Se utilizaron 91 ventanas correspondientes a las tres clases normales del proyecto: negro, rojo y blanco. Los datos se distribuyeron de la siguiente manera:
 
 - Entrenamiento: 63 ventanas.
 - Calibración del umbral: 14 ventanas.
@@ -510,25 +508,64 @@ Cuando el error de reconstrucción supere el umbral establecido, Python enviará
 El sistema evitará ejecutar la clasificación convencional mediante KNN y Arduino colocará el servomotor en su posición de reposo. Además, se mostrará un mensaje de advertencia indicando la detección de una pieza anómala.
 Esta acción deberá implementarse en los programas `control.py` y `control.ino`. El rechazo físico de la pieza requerirá una validación adicional del mecanismo.
 
-#### Evidencia gráfica
-
-![Detección de anomalías mediante autoencoder](figuras/anomalias.png)
-
-#### Archivos generados
-
-- `codigo/generar_anomalias.py`
-- `codigo/autoencoder.py`
-- `datos/anomalias.csv`
-- `detector.pkl`
-- `figuras/anomalias.png`
-- `figuras/resultados_por_tipo.csv`
-- `figuras/resultados_autoencoder.csv`
-- `figuras/errores_normales.csv`
-- `figuras/tabla_resultados.csv`
-
 #### Conclusión
 La implementación del autoencoder permitió incorporar un método de detección de anomalías basado en aprendizaje no supervisado. Aunque los resultados obtenidos muestran limitaciones en la tasa de detección, fue posible establecer un umbral, identificar falsas alarmas y analizar el comportamiento del modelo ante diferentes perturbaciones.
 Como trabajo pendiente se deberán realizar pruebas con objetos ajenos reales, piezas físicamente dañadas y piezas colocadas incorrectamente, utilizando el sensor TCR5000.
 
+### Semana 13 – La anomalía como señal de control (U3)
+### Antes de la clase
+#### Bloque 1: Qué hace un sistema cuando no sabe
 
+1. Diagrama de decisión completo
 
+```text
+       Inicio
+          |
+          v
+   Sensor TCR5000
+          |
+          v
+   Adquirir 200 muestras
+          |
+          v
+   Extraer 8 características
+          |
+          v
+   Detector de anomalías
+          |
+     ¿Es anómala?
+       |       |
+      Sí       No
+       |       |
+       v       v
+    RECHAZO   Clasificador KNN
+    D: 180°          |
+                     v
+            ¿Confianza < 0.6?
+                |         |
+               Sí         No
+                |         |
+                v         v
+             RECHAZO   Clasificar color
+             D: 180°        |
+                  __________|__________
+                 |          |          |
+               Negro       Rojo      Blanco
+               A: 45°     B: 90°     C: 135°
+```
+
+2. ¿Qué hace mi sistema ante una anomalía y por qué esa acción y no otra?
+Cuando mi sistema detecte una pieza anómala, enviará el comando D al Arduino para colocar el servomotor en una cuarta posición de 180 grados, destinada al rechazo de piezas.
+Elegí esta acción porque permite separar las piezas desconocidas o defectuosas de las piezas normales sin necesidad de detener todo el proceso. Además, permite aprovechar el servomotor que ya forma parte de mi proyecto, evitando incorporar componentes electrónicos adicionales.
+
+3. ¿Por qué el detector de anomalías va antes que el clasificador?
+El detector de anomalías debe ejecutarse primero porque el clasificador KNN siempre intenta asignar una de las tres clases conocidas: negro, rojo o blanco, incluso cuando el objeto no pertenece a ninguna de ellas.
+El autoencoder permite identificar si las características de una pieza son diferentes de las utilizadas durante el entrenamiento. De esta manera, solamente las piezas consideradas normales pasan al clasificador, reduciendo el riesgo de realizar una clasificación incorrecta y activar el servomotor en una posición equivocada.
+
+4. Ejemplo de una pieza que pasaría el detector de anomalías, pero debería ser rechazada por baja confianza.
+Un ejemplo sería una pieza de color rojo oscuro o una pieza roja con manchas negras. Sus características podrían ser similares a las de las piezas normales, por lo que el autoencoder podría no detectarla como una anomalía.
+Sin embargo, el clasificador podría generar las siguientes probabilidades:
+- Negro: 45 %.
+- Rojo: 50 %.
+- Blanco: 5 %.
+Debido a que la confianza máxima sería del 50 %, inferior al umbral de rechazo del 60 %, el sistema rechazaría la pieza para evitar una clasificación incorrecta.
