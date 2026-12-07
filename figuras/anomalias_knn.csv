@@ -1,0 +1,16 @@
+ventana,etiqueta_real,prediccion_knn,confianza,confianza_porcentaje,tipo_anomalia
+1,anomalia,Rojo,1.0,100.0,objeto_ajeno
+2,anomalia,Negro,1.0,100.0,objeto_ajeno
+3,anomalia,Blanco,0.6,60.0,objeto_ajeno
+4,anomalia,Rojo,0.8,80.0,objeto_ajeno
+5,anomalia,Negro,1.0,100.0,objeto_ajeno
+6,anomalia,Rojo,0.6,60.0,pieza_danada
+7,anomalia,Blanco,1.0,100.0,pieza_danada
+8,anomalia,Negro,1.0,100.0,pieza_danada
+9,anomalia,Negro,1.0,100.0,pieza_danada
+10,anomalia,Negro,1.0,100.0,pieza_danada
+11,anomalia,Rojo,0.6,60.0,posicion_incorrecta
+12,anomalia,Blanco,0.6,60.0,posicion_incorrecta
+13,anomalia,Rojo,0.8,80.0,posicion_incorrecta
+14,anomalia,Blanco,1.0,100.0,posicion_incorrecta
+15,anomalia,Negro,0.8,80.0,posicion_incorrecta

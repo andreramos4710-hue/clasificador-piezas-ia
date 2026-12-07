@@ -353,7 +353,16 @@ Al observar la gráfica de PCA, puedo identificar que mis tres clases presentan 
 3. ¿Viste algún punto atípico? ¿Cuál ventana era y qué encontraste al graficar su señal?
 En la gráfica se observan dos posibles puntos atípicos: uno correspondiente al color negro, bastante alejado hacia la derecha, y otro correspondiente al color blanco. 
 
-### Avance del proyecto
+### Avance del proyecto– Semana 10
+
+1. ¿Qué objetos usaste como piezas raras y por qué esos?
+Utilicé 15 ventanas de anomalías sintéticas, divididas en cinco de objetos ajenos, cinco de piezas dañadas y cinco de piezas en posición incorrecta. Elegí estas categorías porque representan situaciones que podrían ocurrir durante el funcionamiento de mi clasificador de colores con el sensor TCR5000. Las anomalías fueron simuladas debido a que no tenía conectado el Arduino.
+
+2. ¿Qué respondió tu clasificador ante ellas?
+El clasificador KNN identificó seis anomalías como piezas negras, cinco como rojas y cuatro como blancas. Obtuvo una confianza promedio del 85.33 %, y ocho anomalías fueron clasificadas con una confianza del 100 %. Esto demuestra que el clasificador puede asignar un color con alta confianza, aunque la pieza no pertenezca a ninguna de las clases conocidas.
+
+3. ¿En el plano de PCA caen fuera de tus tres grupos o se camuflan dentro de alguno?
+En las gráficas de PCA observé que algunas anomalías se encuentran alejadas de los tres grupos, mientras que otras se camuflan dentro o cerca de los grupos negro, rojo y blanco. Estas últimas representan un caso difícil para la detección de anomalías de la semana 12, debido a que presentan características similares a las piezas normales. Por esta razón, será necesario implementar un detector mediante un autoencoder y evaluar su capacidad para reconocerlas.
 
 ## Semana 11 Agrupamiento: K-Means y DBSCAN
 ### Antes de clase 
