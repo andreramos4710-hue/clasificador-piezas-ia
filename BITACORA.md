@@ -1,11 +1,12 @@
 # Bitácora del proyecto
-## Semana 1 
+## Semana 1 Encuadre y configuración del entorno
 ### Antes de la clase
+
 Se descarga el programa que vamos a utilizar durante el semestre y se configuro el entorno, se configuro nustros repositorio, la busqueda de cosasa mas eficaz utilizando material adquirido, configurando entornos y todo lo que necesita
 
- ¿Cuál es la diferencia entre programar la regla y aprender la regla? Programar la regla: se define explícitamente qué hacer en cada caso y Aprender la regla: se entrena con ejemplos y el sistema generaliza. 
+¿Cuál es la diferencia entre programar la regla y aprender la regla? Programar la regla: se define explícitamente qué hacer en cada caso y Aprender la regla: se entrena con ejemplos y el sistema generaliza. 
 
-- ¿Cuál es tu dominio y cuáles son tus tres tipos de pieza? procesamiento de información y asistencia técnica.
+¿Cuál es tu dominio y cuáles son tus tres tipos de pieza? procesamiento de información y asistencia técnica.
 1. Pregunta factual → requiere búsqueda y cita.
 
 2. Problema técnico → requiere diagnóstico y guía paso a paso.
@@ -21,7 +22,7 @@ Actuador (salida):
 - Si es factual, entrego respuesta con fuentes.
 
 - Si es técnico, doy pasos concretos y verificables.
-
+  
 - Si es creativo, genero comparaciones, tablas o ideas nuevas.
 
 ### Avance del proyecto
@@ -32,11 +33,10 @@ Este es el procedimiento para hacer push:
 - Luego hago git add .
 - Luego git commit
 - Luego git push
-
-
-## Semana  2 
+_______________________________________________________________________________________________________________________________________________
+## Semana  2 La primera señal del sensor
 ### Antes de clase 
-#### Bloque 1
+#### Bloque 1 Cómo se hablan el Arduino y Python
 
  1. Que sensor vas a usar y que tipo de salida tiene: usare el sensor tcrt5000 el cual va a ser para detectar el color de los objectos y es de una salida analogica
 
@@ -48,7 +48,7 @@ Este es el procedimiento para hacer push:
  3. Por qué el Arduino no puede mandar Serial.println("Leyendo...").
  El Arduino manda solo datos, nunca mensajes para humanos.
 
-#### Bloque 2:
+#### Bloque 2 leerlo desde Python, y a qué velocidad
 
 Para esta práctica se utilizó un sensor TCR5000 mediante su salida analógica (AO), conectada a la entrada A0 del Arduino.
 
@@ -84,13 +84,11 @@ Por lo tanto, se obtienen aproximadamente 25 muestras mientras la pieza pasa fre
 
 Esto supera las 20 muestras mínimas solicitadas.
 
-4. Ajuste del delay en sensor.ino
-el delay queda en 20 
-
-
-## Semana 3 
+4. Ajuste del delay en sensor.ino, el delay queda en 20 
+_______________________________________________________________________________________________________________________________________________
+## Semana 3 Recolección de datos etiquetados
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1 Qué es un dataset etiquetado
 
 1. las columnas que son exactas de tu datos.csv, en el cual contene cada uno del nombre de cada unaa y que guarda:
 ventana,P,Valor,Tipo
@@ -103,7 +101,7 @@ Rojo,Blanco,Negro
 410 rojo 
 85 negro 
 
-#### Bloque 2
+#### Bloque 2 El protocolo de recolección
 1. ¿Cuántas ventanas por clase vas a capturar?
 30 por cada una de las clases 
 2. ¿En qué orden? 
@@ -115,10 +113,10 @@ Aproximadamente a 3cm
 
 ### Avance del proyecto
 difinir las databases que se van a usar en cada uno de nuestros sensores y marcando las etiquetas que cada uno va a usar. 
-
-## Semana 4 
+_______________________________________________________________________________________________________________________________________________
+## Semana 4 Limpieza y normalización de señales
 ### Antes de clase 
-#### bloque 1 
+#### bloque 1 El ruido y cómo se quita
  
 1. ¿Qué tipo de ruido ves en tu señal y de dónde crees que viene? 
 El sensor presentar pequeñas variaciones en las lecturas debido a interferencias eléctricas, cables,o cambios de luz del salon que interfieren en varias ocasiones. 
@@ -127,7 +125,7 @@ El Arduino mide valores de 0 a 1023. Los valores fuera de este rango se consider
 3. ¿Qué tamaño de filtro elegiste y por qué, en relación con la duración de tu evento?
 Se eligió un filtro de 5 muestras porque cada ventana tiene 200 muestras. Esto ayuda a reducir el ruido sin cambiar demasiado la señal.
 
-#### Bloque 2
+#### Bloque 2  Poner todas las ventanas en la misma escala
 
 1. ¿Cuánto se movió tu línea base entre la primera y la última ventana de la sesión?
 La línea base se calculó utilizando el promedio de las primeras 20 muestras de cada ventana. Al comparar la primera y la última ventana hubo una deriva en la señal.
@@ -143,10 +141,10 @@ Primero se revisaron los datos obtenidos del sensor TCR5000 para eliminar valore
 Después de aplicar la limpieza, las señales de un mismo color presentan un comportamiento más uniforme y con menos variaciones de ruido. En comparación con las señales originales, las ventanas deberían mostrar mayor estabilidad, facilitando la identificación de las características de cada color.
 3. Si dos de tus clases se traslapan, ¿qué vas a hacer al respecto?
 Si las señales de dos colores presentan valores similares, se pueden revisar las condiciones de medición, como la iluminación y la distancia entre el sensor y la superficie. También se pueden capturar nuevas muestras y utilizar características temporales y espectrales para mejorar la clasificación de los colores.
-
-## Semana 5
+_______________________________________________________________________________________________________________________________________________
+## Semana 5 Características en el dominio del tiempo 
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1 Por qué una ventana no le sirve al modelo
 
 | Característica      | ¿Por qué debería distinguir mis clases?                             |
 | ------------------- | ------------------------------------------------------------------- |
@@ -159,7 +157,7 @@ Si las señales de dos colores presentan valores similares, se pueden revisar la
 
 Predicción: Creo que el mínimo será la característica más útil porque cada color puede reflejar diferente cantidad de luz. La duración podría ser la menos útil porque depende de la velocidad con la que pase la pieza frente al sensor.
 
-#### Bloque 2
+#### Bloque 2 Features.py y la tabla final
 
 1. ¿Cuántas filas y cuántas columnas quedó tu features.csv, y por qué ese número de filas?
 El archivo features.csv quedó con 90 filas y 9 columnas. Las 90 filas corresponden a las ventanas obtenidas de las tres clases: Blanco, Negro y Rojo, y las columnas corresponden a las características calculadas de cada ventana.
@@ -177,10 +175,10 @@ Se conservaron características temporales como la media, desviación estándar,
 La media de los valores del sensor fue una de las características más útiles para diferenciar los colores blanco, rojo y negro, debido a sus distintos niveles de reflexión infrarroja. Esto coincidió con lo esperado en el bloque 1, donde se había previsto que la intensidad de la señal permitiría distinguir los colores.
 1. Si tuviste que recapturar, ¿qué cambiaste y qué mejoró?
 Se completó la captura de 90 ventanas, obteniendo 30 muestras por cada color. También se corrigió el procesamiento para conservar los valores absolutos de la señal y evitar que la normalización eliminara las diferencias entre colores. Esto permitió generar un conjunto de características más adecuado para entrenar el clasificador KNN.
-
-## Semana 6 
+_______________________________________________________________________________________________________________________________________________
+## Semana 6  Características en el dominio de la frecuencia
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1  Mirar una señal en frecuencia
 
 1. Tu frecuencia de muestreo (la que quedó en tu sensor.ino después de la semana 2)
 Mi frecuencia de muestreo es de 100 Hz, porque el sensor toma aproximadamente 100 muestras por segundo.
@@ -192,7 +190,7 @@ Mi ventana tiene 200 muestras, por lo tanto:
 4. Tu predicción: ¿esperas que tus clases se distingan en frecuencia? ¿Por qué sí o por qué no?
 Espero que las clases blanco, rojo y negro puedan presentar diferencias en frecuencia, porque cada color produce una respuesta diferente en el TCR5000 y las variaciones de la señal pueden cambiar entre cada clase. Sin embargo, es posible que la diferencia principal esté en la intensidad de la señal y no tanto en su frecuencia.
 
-#### Bloque 2
+#### Bloque 2 la FFT en Python y las features espectrales
 
 1. ¿Qué frecuencia dominante tiene tu señal y tiene sentido físico?
 La frecuencia dominante de la señal analizada es aproximadamente 4.5 Hz. Esto representa una de las variaciones principales que detectó el sensor TCR5000 y puede relacionarse con cambios en la lectura durante la medición.
@@ -212,10 +210,10 @@ Se seleccionaron 13 características para el entrenamiento del clasificador KNN:
 Estas características permiten describir tanto la intensidad como las variaciones de las señales obtenidas del sensor.
 1. ¿Cómo se ve la separación de tus clases con el conjunto final? ¿Qué tan bien predices que funcionará el clasificador?
 Las clases presentan una separación favorable debido a las diferencias de intensidad registradas por el sensor TCR5000. Se espera que el clasificador KNN consiga una exactitud alta, aunque podrían presentarse pequeñas confusiones entre los colores rojo y blanco debido a la similitud de algunas mediciones.
-
-## Semana 7
+_______________________________________________________________________________________________________________________________________________
+## Semana 7 Entrenamiento del clasificador 
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1 Qué significa entrenar
 
 1. ¿Con cuántos ejemplos vas a entrenar y con cuántos a probar?
 Actualmente cuento con una ventana de datos correspondiente al color negro. Por el momento no es posible dividir los datos en entrenamiento y prueba, ya que necesito más muestras de los tres colores.
@@ -225,7 +223,7 @@ Elegiré el algoritmo de árbol de decisión porque permite clasificar las pieza
 3. ¿Por qué un modelo que acierta el 100% en entrenamiento puede ser inútil?
 Porque puede memorizar los datos de entrenamiento sin aprender a identificar correctamente piezas nuevas. Aunque obtenga un 100% de aciertos con los datos que ya conoce, puede equivocarse cuando se le presenten muestras diferentes. Por eso es importante evaluar el modelo con datos que no haya utilizado durante el entrenamiento.
 
-#### Bloque 2
+#### Bloque 2 Entrenar.py y el modelo guardado
 
 1. ¿Cuál fue tu exactitud en el conjunto de prueba?
 Se obtuvo una exactitud del 95.65 % en el conjunto de prueba, logrando clasificar correctamente 22 de las 23 muestras evaluadas. Esto demuestra que el modelo KNN tiene un buen desempeño para identificar los colores blanco, rojo y negro mediante el sensor TCR5000.
@@ -260,15 +258,15 @@ Archivos:
 - `figuras/confusion.png`: matriz de confusión.
 
 Es necesario validar el modelo con nuevas capturas independientes para comprobar su capacidad de generalización.
-
-## Semana 8
+_______________________________________________________________________________________________________________________________________________
+## Semana 8 Redes neuronales y primer bucle de control
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1 la red neuronal como clasificador
+
 1. |    Modelo               | Exactitud train | Exactitud test |
 KNN (referencia)                95.24               85.71
 Red (10 neuronas)               100.00              100.00
 Red (50 neuronas)               100.00              100.00
-
 
 2. Modelo seleccionado:
 Justificación:Seleccioné este modelo porque obtuvo una exactitud de prueba de 95.24% y presentó un comportamiento adecuado entre entrenamiento y prueba. También consideraré su desempeño al clasificar piezas nuevas.
@@ -276,7 +274,7 @@ Justificación:Seleccioné este modelo porque obtuvo una exactitud de prueba de 
 3. ¿Por qué una red neuronal no necesariamente gana?
 Una red neuronal tiene más capacidad para aprender patrones complejos, pero necesita datos suficientes para generalizar correctamente. Con un conjunto pequeño como el mío, puede aprender demasiado los ejemplos de entrenamiento y cometer más errores con datos nuevos. Por eso debo comparar los resultados y no elegir un algoritmo solo por su complejidad.
 
-#### Bloque 2
+#### Bloque 2 Cerrar el bucle
 
 1. Tabla de acciones del sistema clasificador
 El sistema utiliza un protocolo de comunicación serial mediante el cual Python envía un carácter a Arduino dependiendo de la clasificación realizada por el modelo KNN.
@@ -327,10 +325,10 @@ Se agregarán fotografías y un video que demuestren el funcionamiento del senso
 6. Conclusión del avance
 
 El proyecto avanzó hacia la integración de un sistema mecatrónico inteligente capaz de identificar diferentes colores mediante procesamiento de señales e inteligencia artificial. La siguiente etapa consiste en validar experimentalmente la clasificación en tiempo real, comprobar la respuesta del actuador y documentar los resultados obtenidos.
-
-## Semana 10
+_______________________________________________________________________________________________________________________________________________
+## Semana 10  Aprendizaje no supervisado y PCA
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1 Aprender sin etiquetas
 
 1. ¿Cuántas características tiene tu features.csv y por qué eso es difícil de visualizar?
 Mi archivo features.csv contiene 13 características que describen el comportamiento de las señales obtenidas durante el análisis de las piezas. Estas características incluyen medidas estadísticas, como la media, desviación, mínimo, máximo y rango, además de características relacionadas con la energía y las frecuencias de la señal. Utilizaré PCA para reducir las dimensiones y facilitar la visualización, conservando la mayor cantidad posible de información.
@@ -363,10 +361,10 @@ El clasificador KNN identificó seis anomalías como piezas negras, cinco como r
 
 3. ¿En el plano de PCA caen fuera de tus tres grupos o se camuflan dentro de alguno?
 En las gráficas de PCA observé que algunas anomalías se encuentran alejadas de los tres grupos, mientras que otras se camuflan dentro o cerca de los grupos negro, rojo y blanco. Estas últimas representan un caso difícil para la detección de anomalías de la semana 12, debido a que presentan características similares a las piezas normales. Por esta razón, será necesario implementar un detector mediante un autoencoder y evaluar su capacidad para reconocerlas.
-
+_______________________________________________________________________________________________________________________________________________
 ## Semana 11 Agrupamiento: K-Means y DBSCAN
 ### Antes de clase 
-#### Bloque 1 
+#### Bloque 1  K-Means, agrupar por cercanía
 
 1. Tabla cruzada de resultados
 
@@ -382,7 +380,7 @@ Al aumentar el número de clústeres de tres a cuatro, obtuve una separación m�
 3. Si no encontró las clases, ¿qué crees que separó en su lugar?
 El algoritmo agrupó las muestras según las similitudes de sus características estadísticas y espectrales. Al utilizar cuatro clústeres, dividió las muestras que anteriormente estaban juntas en grupos más específicos. También identificó una ventana negra aislada, correspondiente a la ventana 0, que presenta características diferentes al resto. Esto demuestra que el número de clústeres influye en la organización de los datos y que las agrupaciones naturales no siempre coinciden exactamente con los colores originales.
 
-### Bloque 2: Agrupamiento con DBSCAN
+### Bloque 2: DBSCAN, agrupar por densidad
 
 1. Tabla de comparación de eps
 Se probaron diferentes valores de `eps` para observar cómo cambia el agrupamiento y la cantidad de muestras identificadas como ruido.
@@ -419,10 +417,10 @@ Se apartaron 30 muestras de la clase blanca para realizar una evaluación prelim
 
 4. ¿Qué me enseñó el agrupamiento sobre mi problema que las etiquetas no me habían dicho?
 El agrupamiento permitió observar que las muestras no necesariamente se distribuyen de manera perfectamente separada de acuerdo con sus etiquetas. Aunque se utilizan tres colores como clases, los algoritmos analizan la similitud y densidad de las características, lo que permite descubrir agrupaciones, separaciones y puntos aislados que no se observan únicamente al conocer las etiquetas. También se comprendió que una muestra puede pertenecer a una clase conocida y aun así presentar características diferentes al resto, o que una muestra apartada puede continuar formando parte de un grupo denso. Esto permite comenzar a analizar la variabilidad de los datos y la posibilidad de detectar piezas atípicas.
-
+_______________________________________________________________________________________________________________________________________________
 ### Semana 12 Autoencoders para detección de anomalías
 ### Antes de clase 
-#### Bloque 1
+#### Bloque 1 Aprender a copiar para detectar lo raro
 
 1. ¿Por qué obligar a la red a pasar por un cuello de botella es lo que hace que el truco funcione?
 Porque el cuello de botella obliga a la red neuronal a comprimir la información de entrada en una representación más pequeña. Al tener menos neuronas en esa parte, no puede conservar directamente todos los datos, por lo que debe aprender cuáles son las características más importantes para poder reconstruir la información original. De esta manera, aprende los patrones de los datos en lugar de simplemente copiarlos.
@@ -434,7 +432,7 @@ Si también se incluyeran piezas anómalas durante el entrenamiento, la red podr
 3. Da un ejemplo concreto, de tu propio dominio, de una anomalía que tu clasificador de la semana 7 no podría manejar.
 Un ejemplo sería una pieza de color negro. Nuestro clasificador está entrenado para reconocer piezas negras, rojas y blancas, por lo que podría confundir la pieza negra y asignarla a alguna de las clases conocidas. En cambio, un autoencoder entrenado con las características de las piezas normales podría generar un error de reconstrucción elevado al recibir una pieza con características diferentes, permitiendo identificarla como una posible anomalía.
 
-### Bloque 2: Autoencoder y selección del umbral
+### Bloque 2: Autoencoder.py y el umbral
 
 1. ¿Cuál es mi umbral y por qué elegí ese percentil en función de mi proceso?
 Se seleccionó el percentil 95, obteniendo un umbral de error de reconstrucción de 1.216329. Se eligió este percentil porque permite mantener un equilibrio entre la detección de piezas atípicas y la cantidad de falsas alarmas. En mi sistema de clasificación de piezas por color mediante el sensor TCR5000, es importante detectar piezas diferentes sin rechazar innecesariamente las piezas normales ni generar interrupciones constantes en el proceso de clasificación.
@@ -520,7 +518,7 @@ Esta acción deberá implementarse en los programas `control.py` y `control.ino`
 #### Conclusión
 La implementación del autoencoder permitió incorporar un método de detección de anomalías basado en aprendizaje no supervisado. Aunque los resultados obtenidos muestran limitaciones en la tasa de detección, fue posible establecer un umbral, identificar falsas alarmas y analizar el comportamiento del modelo ante diferentes perturbaciones.
 Como trabajo pendiente se deberán realizar pruebas con objetos ajenos reales, piezas físicamente dañadas y piezas colocadas incorrectamente, utilizando el sensor TCR5000.
-
+_______________________________________________________________________________________________________________________________________________
 ### Semana 13 – La anomalía como señal de control (U3)
 ### Antes de la clase
 #### Bloque 1: Qué hace un sistema cuando no sabe
@@ -610,3 +608,4 @@ La causa directa fue que su error de reconstrucción superó el umbral de 0.6827
 4. ¿En qué se parece y en qué se diferencia lo que hace tu detector de anomalías de lo que hace tu clasificador?
 Ambos modelos utilizan las características obtenidas de la señal del sensor TCR5000 y necesitan un proceso de entrenamiento para reconocer patrones. La diferencia es que el clasificador KNN utiliza aprendizaje supervisado para identificar si una pieza es negra, roja o blanca, mientras que el autoencoder aprende el comportamiento de las piezas normales y detecta datos desconocidos mediante el error de reconstrucción.
 El clasificador responde a la pregunta de qué color es la pieza, mientras que el detector responde si la pieza presenta un comportamiento normal o anómalo. Al trabajar juntos, permiten construir un sistema capaz de clasificar y rechazar piezas.
+_______________________________________________________________________________________________________________________________________________
